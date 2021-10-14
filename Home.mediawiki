@@ -1,0 +1,55 @@
+Welcome to the zon wiki!
+The following are example outputs.
+
+See if the sun is up "+" or down "-":
+
+  $ zon
+  +
+
+See the next sun rise event:
+  $ zon --rise # OR zon -r
+  2021-10-15T06:08+00:00
+
+Add a label to the output:
+  $ zon -v --rise # OR zon -rv
+  2021-10-15T06:08+00:00 rise
+
+Specify another date:
+  $ zon -r -d 2021-12-31T23:00+00:00
+  2022-01-01T07:52+00:00
+
+Specify another date with syntax of the date command:
+  $ zon -rv -d "date today + 2 months"
+  2021-12-15T07:46+00:00 rise
+
+Request display of extra information for sun rise calculation:
+  $ zon -rvv -d "date today + 2 months" -l +491154+0021422
+  Location str (should be +DDMM[SS]+DDDMM[SS]): +491154+0021422  len 15 
+  Latitude (+ is north) and Longitude (+ is east) decimal values : +49.198333 +2.239444
+  running date command: date -Im -d "today + 2 months"
+  system time using local time zone   Thu Oct 14 19:44:18 2021
+  base time in local time zone        Tue Dec 14 18:12:00 2021
+  Local Timezone secs                 -3600
+   Day with at a sun set and/or rise event. RS +0
+  2021-12-15T07:43+00:00 rise
+
+Display all of current up/down, sun rise and sun set together and with a label:
+  $ zon -crsv # OR zon --current --rise --set --verbose
+  2021-10-15T06:08+00:00 rise
+  2021-10-15T16:41+00:00 set
+  - down now
+
+Display begin of civil twighlight, is stead of sun rise, in a format usable by the systemd --on-calendar command: 
+  $ zon --rise --civil --systemd
+  2021-10-15 05:30 UTC
+
+Display current azimuth and altitude, together with other current information:
+  $ zon -cvv # OR zon --current --verbose --verbose
+  Location str (should be +DDMM[SS]+DDDMM[SS]): +491154+0021422  len 15 
+  Latitude (+ is north) and Longitude (+ is east) decimal values : +49.198333 +2.239444
+  system time using local time zone   Thu Oct 14 20:00:43 2021
+  base time in local time zone        Thu Oct 14 20:00:43 2021
+  Local Timezone secs                 -3600
+  Day with at a sun set and/or rise event. RS +0
+  - down now
+  sun azimuth=269.911922  altitude=-11.085427
