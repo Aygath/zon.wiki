@@ -10,6 +10,10 @@ See the next sun rise event:
   $ zon --rise # OR zon -r
   2021-10-15T06:08+00:00
 
+  # Same, but pretty print with standard formatting by the date command:
+  $ date -d $(zon -r)
+  Fri Oct 15 08:08:00 CEST 2021
+
 Add a label to the output:
   $ zon -v --rise # OR zon -rv
   2021-10-15T06:08+00:00 rise
