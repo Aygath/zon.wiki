@@ -1,6 +1,11 @@
 Welcome to the zon wiki!
 The following are example outputs.
 
+Note: Your correct location data may be found in de zone1970.tab file:
+  grep "$TZ" /usr/share/zoneinfo/zone1970.tab
+  NL	+5222+00454	Europe/Amsterdam
+
+
 See if the sun is up "+" or down "-":
 
   $ zon
